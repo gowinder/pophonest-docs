@@ -1,0 +1,46 @@
+# Licence for this documentation repository
+
+**Applies to:** the text and tables in this repository (`README.md`, `FAQ.md`, `ARCHITECTURE.md`, and
+`LICENSE` itself) — i.e. the public PopHonest documentation.
+
+**Does not apply to:** the PopHonest plugin. The free plugin is licensed **GPLv2 or later** and is
+distributed by WordPress.org under that licence. The paid add-ons are distributed under their own
+commercial licence on <https://pophonest.com/>. Nothing in this repository re-licenses any code.
+
+---
+
+## Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 PopHonest. Some rights reserved.
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit, provide a link to this licence, and indicate if
+  changes were made. You may do so in any reasonable manner, but not in any way that suggests the
+  licensor endorses you or your use.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally
+  restrict others from doing anything the licence permits.
+
+### Notices
+
+- You do not have to comply with the licence for elements of the material that are in the public domain,
+  or where your use is permitted by an applicable exception or limitation.
+- No warranties are given. The licence may not give you all of the permissions necessary for your
+  intended use. For example, other rights such as publicity, privacy, or moral rights may limit how you
+  use the material.
+
+### Attribution example
+
+> Source: PopHonest public documentation, https://github.com/gowinder/pophonest-docs —
+> licensed CC BY 4.0.
+
+Full licence text: <https://creativecommons.org/licenses/by/4.0/legalcode>
+
+---
+
+Last verified: 2026-12-03 · Free plugin v0.3.0
