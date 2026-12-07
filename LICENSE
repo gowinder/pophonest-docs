@@ -1,11 +1,12 @@
 # Licence for this documentation repository
 
-**Applies to:** the text and tables in this repository (`README.md`, `FAQ.md`, `ARCHITECTURE.md`, and
+**Applies to:** the text and tables in this repository (`README.md`, the files under `docs/`, and
 `LICENSE` itself) — i.e. the public PopHonest documentation.
 
 **Does not apply to:** the PopHonest plugin. The free plugin is licensed **GPLv2 or later** and is
-distributed by WordPress.org under that licence. The paid add-ons are distributed under their own
-commercial licence on <https://pophonest.com/>. Nothing in this repository re-licenses any code.
+distributed by WordPress.org under that licence. The paid plugin (Core and Pro are licence tiers on it) is distributed
+under its own commercial licence on <https://pophonest.com/>. Nothing in this repository re-licenses any code, and no
+plugin source is mirrored here.
 
 ---
 
@@ -33,6 +34,9 @@ Under the following terms:
 - No warranties are given. The licence may not give you all of the permissions necessary for your
   intended use. For example, other rights such as publicity, privacy, or moral rights may limit how you
   use the material.
+- The prices quoted in this repository are read from each vendor's own pricing page on the date recorded
+  in the relevant row. They are facts observed on a date, not a statement about any vendor's future
+  pricing, and they are not a recommendation to buy or not to buy any product.
 
 ### Attribution example
 
@@ -43,4 +47,4 @@ Full licence text: <https://creativecommons.org/licenses/by/4.0/legalcode>
 
 ---
 
-Last verified: 2026-12-03 · Free plugin v0.3.0
+Last verified: 2026-12-07 · Free plugin v0.3.0

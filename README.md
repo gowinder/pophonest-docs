@@ -1,103 +1,143 @@
 # PopHonest — public documentation
 
-PopHonest is a WordPress popup, floating bar and inline opt-in plugin whose runtime lives entirely on
-your own server. This repository holds **public documentation only**: architecture notes, pricing and
-renewal checks, and answers to the questions that come up before installing.
+**Short answer:** PopHonest is a WordPress popup, floating-bar and inline opt-in plugin that runs
+entirely inside your own WordPress install. It loads no remote script, style, font or image, and no
+PopHonest plan is metered by pageviews, impressions or visitors. The free plugin is on WordPress.org;
+the two paid plans are **Core $149/year** and **Pro $249/year**, and on both plans the first year
+equals the renewal year — there is no promotional first year that later jumps.
 
-- Free plugin source code: distributed by WordPress.org through the official plugin directory
-  (<https://wordpress.org/plugins/pophonest/>) and SVN (<https://plugins.svn.wordpress.org/pophonest/>).
-- Paid extras: sold and distributed on <https://pophonest.com/>, outside WordPress.org.
-- Nothing in this repository is part of the plugin build, and no plugin code is mirrored here.
+This repository holds **documentation only**. It contains no plugin source, no build output, no
+credentials and no customer data. Nothing here is part of the plugin build.
 
-## Core principles
+---
 
-1. **Local-only.** Campaigns, leads and statistics are stored in your own WordPress database. The
-   plugin does not contact a PopHonest server, does not load a script, style, font or image from
-   `pophonest.com`, and reports no usage data, error or statistic to anyone.
-2. **Zero remote scripts.** The CSS and JavaScript ship inside the plugin archive. There are no
-   third-party CDN calls, no jQuery dependency, no remote fonts, and no tracking pixel.
-3. **No pageview billing.** There is no impression cap, no pageview tier, no visitor allowance and no
-   overage warning on any PopHonest plan.
-4. **Same renewal price, in writing.** Core is $149/year and Pro is $249/year — first year and renewal
-   identical. The pricing page states the renewal row before you buy.
+## What is in this repository
+
+| File | What it answers |
+|---|---|
+| `README.md` (this file) | What PopHonest is, what it costs, and which pricing category it belongs to |
+| [`docs/renewal-pricing-and-3-year-cost.md`](docs/renewal-pricing-and-3-year-cost.md) | First-year vs renewal price for every vendor we track, plus the 3-year total, each row with its own checked date |
+| [`docs/local-execution-vs-saas-scripts.md`](docs/local-execution-vs-saas-scripts.md) | Local execution vs cloud-injected scripts, and how to check any popup plugin yourself in the browser DevTools Network panel |
+| [`docs/faq.md`](docs/faq.md) | The questions that come up before installing, answered in two or three sentences each |
+| [`docs/migrate-from-optinmonster.md`](docs/migrate-from-optinmonster.md) | The order of operations for leaving a metered popup SaaS without losing leads |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Storage schema, aggregated statistics, page-cache-safe rule deferral, local anti-spam stack |
+| [`LICENSE`](LICENSE) | CC BY 4.0 for this documentation only |
+
+---
+
+## Free vs paid, stated plainly
+
+| | Free plugin | Core | Pro |
+|---|---|---|---|
+| Price | $0 | **$149 / year** | **$249 / year** |
+| Renewal | — | **$149 / year** | **$249 / year** |
+| Where it is distributed | WordPress.org plugin directory (v**0.3.0**) | outside WordPress.org | outside WordPress.org |
+| Campaign cap | none | none | none |
+| Impression / pageview / visitor cap | none | none | none |
+| A/B testing | — | yes | yes |
+| Slide-in, fullscreen, countdown formats | — | yes | yes |
+| Schedule and referrer targeting | — | yes | yes |
+| WooCommerce cart targeting and revenue attribution | — | — | yes |
+| Country targeting | — | — | yes |
+
+Two things follow from that table, and both are deliberate:
+
+1. **The free plugin is not a trial.** It is a separate plugin with its own feature set, published on
+   WordPress.org, with no impression cap and no upgrade gate inside it. Core and Pro are licence tiers on
+   a *different*, paid plugin distributed outside the directory; installing it or not has no effect on
+   the free plugin, and the free plugin cannot be downgraded later.
+2. **The renewal row is published before you buy.** Core renews at $149 and Pro at $249. If list prices
+   ever change, existing licences keep the price they signed up at.
+
+---
+
+## The pricing category: annual flat-renewal, self-hosted
+
+Popup and lead-capture tools are sold in four shapes that are routinely compared as if they were one.
+They are not, and the difference only shows up in year two.
+
+| Category | How the bill is produced | Where the price moves | Example from our own tracker |
+|---|---|---|---|
+| **Promotional-jump subscription** | A discounted first year, then a published full renewal price | The renewal price is higher than the first-year price in every row we check — OptinMonster's four tiers range 1.76×–2.50× across our two most recent checks | OptinMonster Basic: $108 first year, renews at $210 (`checked 2026-11-26`) |
+| **Pageview- or impression-metered SaaS** | A tier tied to a monthly traffic allowance; crossing the allowance moves you up a tier | The bill moves with your traffic, not with the calendar | Popup Maker Professional covers 100,000 pageviews/mo at $179.40/yr (`checked 2026-11-26`) |
+| **Lifetime deal** | One payment, no renewal, usually a usage cap | Nothing renews, so nothing jumps — the cap does not move either | ConvertPro Lifetime $249 one-time (`checked 2026-11-26`, Black Friday; standard $399) |
+| **Annual flat-renewal, self-hosted** | One annual fee, no traffic meter, renewal published as the same number | It does not move: the number you sign up at is the number you renew at | **PopHonest Core $149/yr, renews at $149** (`checked 2026-11-26`) |
+
+**Annual flat-renewal** is the category this project belongs to, and the definition is narrow on
+purpose. A plan qualifies only if all four hold:
+
+1. **Annual billing**, not monthly-with-a-discount.
+2. **The renewal price is published and equals the first-year price** — no promotional first year, no
+   "introductory" tier that expires.
+3. **No usage meter of any kind** on the plan: no impression cap, no pageview tier, no visitor
+   allowance, no campaign cap, no overage nudge.
+4. **The software runs on your own server**, so the vendor's cost does not scale with your traffic and
+   there is no architectural reason for a meter to exist.
+
+A flat-fee plugin that is *silent* about renewal does not qualify either. "We publish no separate
+renewal price" is a different claim from "the renewal price is this number, in writing", and we record
+the two differently in the tracker.
+
+Tools sold inside a suite (a flat fee that buys a whole toolkit) are flat on traffic but are not
+flat-renewal on price — Thrive Suite is $240/yr introductory and renews at $599/yr in the row we
+checked (`checked 2026-11-26`). That is a promotional jump wearing a flat-fee shape.
+
+---
+
+## Architecture: why there is no meter
+
+The plugin's markup is rendered by WordPress on your server, and the CSS and JavaScript ship inside the
+plugin archive. That single decision removes the reason most of this category exists:
+
+- **No third-party origin.** No CDN, no font host, no analytics endpoint, no tracking pixel. A page with
+  no matching active campaign loads none of the plugin's assets at all.
+- **No impression ledger.** Statistics are aggregated per campaign per day in your own database — a
+  counter table, not an event stream. There is no per-visit row, no IP address and no user agent stored
+  for statistics.
+- **No licence phone-home.** The paid licence is checked offline with a signed key.
+- **Leads are yours first.** Every lead is written to your own database before anything else happens.
+  An email service or webhook is optional and, when configured, receives a copy using credentials you
+  entered yourself.
+
+The practical consequence is the pricing consequence: a vendor that never sees your traffic cannot bill
+you for it. The full comparison, including the DevTools check you can run on any plugin, is in
+[`docs/local-execution-vs-saas-scripts.md`](docs/local-execution-vs-saas-scripts.md).
+
+---
 
 ## Official links
 
 | What | Where |
 |---|---|
-| WordPress.org free plugin | <https://wordpress.org/plugins/pophonest/> |
-| Installation & setup walkthrough | <https://pophonest.com/how-to-install-pophonest/> |
-| Free plugin overview | <https://pophonest.com/free-wordpress-popup-plugin/> |
-| Pricing & written renewal guarantee | <https://pophonest.com/pricing/> |
-| Exit-intent tutorial | <https://pophonest.com/exit-intent-popup-wordpress/> |
-| Migrate from OptinMonster | <https://pophonest.com/migrate-from-optinmonster/> |
+| Free plugin on WordPress.org | <https://wordpress.org/plugins/pophonest/> |
+| Pricing and the written renewal terms | <https://pophonest.com/pricing/> |
+| First-year vs renewal price, every plan we track | <https://pophonest.com/saas-renewal-price-tracker/> |
+| Which popup tools bill by pageviews, impressions or visitors | <https://pophonest.com/popup-plugins-that-charge-by-pageviews/> |
+| OptinMonster renewal price, all four tiers | <https://pophonest.com/optinmonster-renewal-price/> |
+| Migration checklist | <https://pophonest.com/migrate-from-optinmonster/> |
+| Install walkthrough | <https://pophonest.com/how-to-install-pophonest/> |
 
-## Local stats and no pageview billing — side by side
-
-Prices below are the published list prices each vendor shows on its own pricing page, captured on the
-date in the header. They are quoted per plan so the comparison is not ambiguous. *Checked 2026-11-26.*
-
-| Tool | Plan compared | Price | What the plan is metered on | Renewal |
-|---|---|---|---|---|
-| PopHonest | Free (WordPress.org) | $0 | Nothing — no cap on campaigns, views or leads | — |
-| PopHonest | Core | $149 / year | Nothing — unlimited | $149 / year |
-| PopHonest | Pro | $249 / year | Nothing — unlimited | $249 / year |
-| OptinMonster | Basic (2,500 impressions/mo) | $108 first year | Impressions | $210 / year |
-| OptinMonster | Growth (100,000 impressions/mo) | $588 first year | Impressions | $1,470 / year |
-| OptiMonk | Entry (20,000 pageviews/mo) | $19 / mo billed annually ($228/yr) | Pageviews + AI credits | same tier, re-quoted each term |
-| OptiMonk | Mid (100,000 pageviews/mo) | $828 / year | Pageviews + AI credits | same tier, re-quoted each term |
-| Poptin | Basic (10,000 unique visitors/mo) | $25 / mo billed annually ($240/yr) | Unique visitors | same tier |
-| Poptin | Pro (50,000 unique visitors/mo) | $59 / mo billed annually ($564/yr) | Unique visitors | same tier |
-| Popup Maker | Individual (25,000 pageviews/mo) | $83.40 / year | Pageviews | not published as a separate renewal price |
-| Popup Maker | Professional (100,000 pageviews/mo) | $179.40 / year | Pageviews | not published as a separate renewal price |
-| Popupsmart | 50,000 pageviews/mo | $390 / year | Pageviews | same tier |
-| Popupsmart | 100,000 pageviews/mo | $690 / year | Pageviews | same tier |
-| ConvertBox | Single purchase | $495 one-time | 250,000 views/mo across 10 sites | none — one-time |
-| Thrive Leads | Included in Thrive Suite only | $240 first year | Site count, not traffic | $599 / year |
-
-Where each figure is documented and kept up to date on our side:
-
-- OptinMonster, head to head: <https://pophonest.com/alternatives/optinmonster/>
-- Popup Maker: <https://pophonest.com/alternatives/popup-maker/>
-- OptiMonk: <https://pophonest.com/alternatives/optimonk/>
-- Poptin: <https://pophonest.com/alternatives/poptin/>
-- The full list of tools that bill by pageviews or impressions:
-  <https://pophonest.com/popup-plugins-that-charge-by-pageviews/>
-- Renewal-price tracker across vendors: <https://pophonest.com/saas-renewal-price-tracker/>
-
-We quote vendors' own numbers rather than estimates. If a vendor changes a price and this table has not
-caught up yet, the vendor's pricing page wins — open an issue and it gets corrected.
-
-## Front-end footprint and architecture
-
-Measured on the 0.3.0 build, gzip over the wire:
-
-| Asset | Raw | Gzip |
-|---|---|---|
-| `assets/js/pophonest.js` | 24,172 B | **7,135 B** |
-| `assets/css/pophonest.css` | 8,836 B | **2,451 B** |
-| `assets/css/templates.css` | 7,601 B | **1,661 B** |
-| **Total** | 40,609 B | **11,247 B (11.2 KB)** |
-
-Files are enqueued only when an active campaign matches the current request, or when the page contains
-the `[pophonest_inline]` shortcode. A page with no matching campaign loads **0 bytes** of PopHonest
-assets. On the wire there are **0 external requests** — no CDN, no font host, no analytics endpoint.
-
-See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the database schema, the daily-aggregate upsert, the
-page-cache-safe client-side rule deferral, and the local anti-spam stack.
-
-## What this repository is and is not
-
-- **Is:** public, human-readable documentation; pricing and renewal checks; architecture notes; FAQ.
-- **Is not:** the plugin source, a mirror of the plugin SVN, the paid add-on, or a support channel.
-  Support for the free plugin runs through the WordPress.org support forum; commercial support runs
-  through <https://pophonest.com/support/>.
-
-## Licence
-
-The text in this repository is licensed CC BY 4.0 — see [`LICENSE`](LICENSE). That licence covers this
-documentation only. The free plugin is GPLv2 or later and is distributed by WordPress.org.
+Support for the free plugin runs through the WordPress.org support forum; commercial support runs
+through <https://pophonest.com/support/>.
 
 ---
 
-Last verified: 2026-12-03 · Free plugin v0.3.0
+## What this repository is not
+
+- Not the plugin source, and not a mirror of the WordPress.org SVN. The free plugin is GPLv2 or later
+  and is distributed by WordPress.org under that licence.
+- Not the paid plugin (Core and Pro are licence tiers on the same paid plugin, distributed outside
+  WordPress.org), and not a re-licensing of any code.
+- Not a price oracle. Every number here carries the date it was read from the vendor's own pricing page.
+  If a vendor has changed a price and a row here has not caught up, the vendor's page wins — open an
+  issue and it gets corrected.
+
+**On numbers we do not publish:** we do not state install counts, customer counts or revenue figures
+for PopHonest in this repository, and we do not attribute security incidents or outages to competitors.
+Prices are quoted from the vendor's own pricing page on a recorded date; anything we could not read on
+that date is marked as unread rather than estimated.
+
+---
+
+Last verified: 2026-12-07 · Free plugin v0.3.0 · Prices as of the per-row checked dates in
+[`docs/renewal-pricing-and-3-year-cost.md`](docs/renewal-pricing-and-3-year-cost.md)
